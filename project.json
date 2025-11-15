@@ -1,0 +1,62 @@
+{
+  "name": "project-name",
+  "version": "0.1",
+  "paths": {
+    "lib": "lib",
+    "out": "out",
+    "build": "build",
+    "assets": "assets",
+    "include": "inc",
+    "source": "src"
+  },
+  "serialization": [
+    {
+      "path": ""
+    }
+  ],
+  "components": {
+    "transform": "",
+    "sprite": "",
+    "in-scene": "",
+    "scene": "",
+    "tilemap": ""
+  },
+  "registers": [
+    {
+      "name": "ResourceRegister",
+      "type": "flat",
+      "components": ["scene", "tilemap"]
+    },
+    {
+      "name": "TileRegister",
+      "type": "flat",
+      "components": ["transform", "sprite"]
+    },
+    {
+      "name": "SceneRegister",
+      "type": "hierarchy",
+      "components": ["transform", "sprite"],
+      "queries": [
+        {
+          "name": "SpriteQuery",
+          "select": ["const:transform", "const:sprite"],
+          "include": ["in-scene"]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "name": "Scenes",
+      "stores": "SceneResource",
+      "path": "scenes",
+      "type": "comptime"
+    },
+    {
+      "name": "Tilemaps",
+      "stores": "TilemapResource",
+      "path": "tilemaps",
+      "type": "comptime"
+    }
+  ]
+}
